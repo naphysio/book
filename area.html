@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自我檢查 Self-check – Not A Pain Centre</title>
+<style>
+  :root { --bg:#f6f8f7; --card:#fff; --main:#444444; --wa:#25d366; --text:#1f2a28; --muted:#5d6b68; --ok:#1f7a3d; --warn:#9a5b00; --bad:#b3261e; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+  .wrap { max-width:560px; margin:0 auto; padding:16px 16px 40px; }
+  .top { display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; }
+  .top a { color:var(--muted); text-decoration:none; font-size:.92rem; }
+  .top img { height:44px; mix-blend-mode:multiply; }
+  h1 { margin:6px 0 2px; font-size:1.6rem; }
+  h1 .en { font-size:1rem; font-weight:500; color:var(--muted); display:block; }
+  .card { background:var(--card); border-radius:14px; box-shadow:0 2px 12px rgba(0,0,0,.06); padding:18px; margin:16px 0; }
+  .card h2 { margin:0 0 10px; font-size:1.08rem; }
+  .en { display:block; font-size:.85em; font-weight:400; color:var(--muted); }
+  h2 .en { display:inline; margin-left:4px; }
+  ul { margin:0; padding-left:20px; } li { margin-bottom:8px; }
+  .test { border-top:1px solid #eceeed; padding-top:14px; margin-top:14px; }
+  .test:first-of-type { border-top:0; padding-top:0; margin-top:0; }
+  .test h3 { margin:0 0 4px; font-size:1rem; }
+  .test h3 .num { display:inline-flex; width:24px; height:24px; border-radius:50%; background:var(--main); color:#fff; font-size:.8rem; align-items:center; justify-content:center; margin-right:6px; }
+  .how { margin:0 0 10px; }
+  .opts { display:flex; flex-direction:column; gap:6px; }
+  .opts label { display:flex; gap:10px; align-items:center; padding:10px 12px; border:1px solid #dfe3e1; border-radius:10px; cursor:pointer; line-height:1.3; }
+  .opts label:has(input:checked) { border-color:var(--main); background:#f0f1f1; }
+  .opts input { accent-color:var(--main); width:18px; height:18px; flex:none; }
+  .btn { display:flex; align-items:center; justify-content:center; width:100%; padding:14px; border-radius:14px; font-size:1.02rem; font-weight:600; text-decoration:none; border:0; cursor:pointer; margin-top:10px; line-height:1.3; text-align:center; flex-direction:column; }
+  .btn .en { color:inherit; opacity:.85; }
+  .btn-main { background:var(--main); color:#fff; }
+  .btn-wa { background:var(--wa); color:#fff; }
+  .btn:disabled { opacity:.45; cursor:not-allowed; }
+  .result { border-left:5px solid var(--c); }
+  .result h2 { color:var(--c); }
+  .warnbox { background:#fdf0ee; border:1px solid #f1c9c3; }
+  .small { font-size:.82rem; color:var(--muted); }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .chips a { padding:6px 12px; border-radius:999px; background:#fff; border:1px solid #dfe3e1; color:var(--text); text-decoration:none; font-size:.88rem; }
+</style>
+</head>
+<body>
+<script src="areas.js"></script>
+<script>
+  // Same as on the booking page
+  const BOOKING_URL = "https://calendar.app.google/AQJXTtNo9CHQLCtP7";
+  const WHATSAPP    = "85295204094";
+</script>
+
+<div class="wrap" id="app"></div>
+
+<script>
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const bi = ([zh, en]) => `${esc(zh)}<span class="en">${esc(en)}</span>`;
+const wa = msg => "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);
+const part = new URLSearchParams(location.search).get("part");
+const A = AREAS[part];
+const app = document.getElementById("app");
+
+const header = `<div class="top"><a href="./#body">‹ 返回 Back</a><a href="./"><img src="Logo.JPG" alt="Not A Pain Centre"></a></div>`;
+
+if (!A) {
+  app.innerHTML = header + `<div class="card"><h2>請選擇位置 <span class="en">Choose an area</span></h2><div class="chips">` +
+    Object.entries(AREAS).map(([k, a]) => `<a href="area.html?part=${k}">${esc(a.name[0])} ${esc(a.name[1])}</a>`).join("") + `</div></div>`;
+} else {
+  document.title = `${A.name[0]} ${A.name[1]} – Not A Pain Centre`;
+  app.innerHTML = header + `
+  <h1>${esc(A.name[0])}<span class="en">${esc(A.name[1])}</span></h1>
+
+  <div class="card"><h2>常見問題 <span class="en">Common problems</span></h2>
+    <ul>${A.problems.map(p => `<li>${bi(p)}</li>`).join("")}</ul></div>
+
+  <div class="card"><h2>日常小貼士 <span class="en">Everyday tips</span></h2>
+    <ul>${A.tips.map(p => `<li>${bi(p)}</li>`).join("")}</ul></div>
+
+  <div class="card" id="check"><h2>2 分鐘自我檢查 <span class="en">2-minute self-check</span></h2>
+    <p class="small" style="margin-top:0">慢慢做，有痛就停。<br>Go slowly and stop if it hurts.</p>
+    ${A.tests.map((t, i) => `<div class="test">
+      <h3><span class="num">${i + 1}</span>${esc(t[0])} <span class="en" style="display:inline">${esc(t[1])}</span></h3>
+      <p class="how">${esc(t[2])}<span class="en">${esc(t[3])}</span></p>
+      <div class="opts">${ANSWERS.map((a, v) => `<label><input type="radio" name="t${i}" value="${v}"><span>${bi(a)}</span></label>`).join("")}</div>
+    </div>`).join("")}
+    <button class="btn btn-main" id="go" disabled>睇結果<span class="en">See my result</span></button>
+  </div>
+
+  <div id="result"></div>
+
+  <div class="card"><h2>幾時要搵物理治療師？ <span class="en">When to see a physio</span></h2>
+    <p style="margin:0">${bi(A.see)}</p></div>
+
+  <div class="card warnbox"><h2>請即求醫 <span class="en">Get medical help now if you have</span></h2>
+    <ul>${RED_FLAGS.map(p => `<li>${bi(p)}</li>`).join("")}</ul></div>
+
+  <p class="small">此自我檢查只供參考，並非診斷，亦不能取代專業評估。答案只會留在你的手機，除非你自己按 WhatsApp 傳送。<br>
+  This self-check is for general information only. It is not a diagnosis and doesn't replace a professional assessment. Your answers stay on your phone unless you choose to send them on WhatsApp.</p>`;
+
+  const radios = [...document.querySelectorAll(".opts input")];
+  const go = document.getElementById("go");
+  const answers = () => A.tests.map((_, i) => { const r = document.querySelector(`input[name="t${i}"]:checked`); return r ? Number(r.value) : null; });
+  radios.forEach(r => r.addEventListener("change", () => { go.disabled = answers().includes(null); }));
+
+  go.addEventListener("click", () => {
+    const ans = answers(), score = ans.reduce((a, b) => a + b, 0), anyPain = ans.includes(2);
+    let lvl;
+    if (score <= 1 && !anyPain) lvl = { c: "var(--ok)", t: ["活動能力不錯", "Moving well"], m: ["三個動作都大致做到。繼續保持活動，參考上面的小貼士。如果之後仍有不適，歡迎找我們。", "You managed all three movements well. Keep active and try the tips above. If discomfort continues, we're happy to help."] };
+    else if (!anyPain) lvl = { c: "var(--warn)", t: ["有少少受限", "Some stiffness or weakness"], m: ["部分動作有緊或無力。及早處理通常恢復得更快，物理治療師可以幫你找出原因，並提供合適的運動。", "Some movements felt tight or weak. Dealing with it early usually means a quicker recovery. A physio can find the cause and give you the right exercises."] };
+    else lvl = { c: "var(--bad)", t: ["建議預約評估", "We recommend an assessment"], m: ["有動作會痛或做唔到。建議預約物理治療師作詳細評估，找出原因並制定治療計劃。", "At least one movement was painful or not possible. We recommend booking an assessment so a physio can find the cause and plan your treatment."] };
+
+    const lines = A.tests.map((t, i) => `${i + 1}. ${t[0]} ${t[1]}: ${ANSWERS[ans[i]][0]} / ${ANSWERS[ans[i]][1]}`).join("\n");
+    const msg = `你好，我做咗${A.name[0]}自我檢查：\nHi, I did the ${A.name[1].toLowerCase()} self-check:\n${lines}\n想查詢治療及價錢。\nI'd like to ask about treatment and prices.`;
+
+    document.getElementById("result").innerHTML = `<div class="card result" style="--c:${lvl.c}">
+      <h2>${esc(lvl.t[0])} <span class="en">${esc(lvl.t[1])}</span></h2>
+      <p style="margin:0">${bi(lvl.m)}</p>
+      <a class="btn btn-main" href="${BOOKING_URL}" target="_blank" rel="noopener">預約<span class="en">Book an appointment</span></a>
+      <a class="btn btn-wa" href="${wa(msg)}" target="_blank" rel="noopener">WhatsApp 傳送結果及查詢<span class="en">Send my result on WhatsApp</span></a>
+    </div>`;
+    document.getElementById("result").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+}
+</script>
+</body>
+</html>

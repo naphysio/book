@@ -28,6 +28,16 @@
   .en { display:block; font-size:.85em; font-weight:400; opacity:.85; }
   .btn .txt { text-align:left; line-height:1.3; }
   .steps li { margin-bottom:6px; }
+  .chart { display:grid; grid-template-columns:1fr 112px 1fr; gap:8px; align-items:center; }
+  .chart .col { display:flex; flex-direction:column; gap:8px; }
+  .part { display:block; background:var(--bg); border:1px solid #e3e6e5; border-radius:12px; padding:8px 10px; text-decoration:none; color:var(--text); font-weight:600; font-size:.95rem; line-height:1.25; }
+  .part .en { font-size:.75rem; font-weight:400; color:var(--muted); opacity:1; }
+  .part:hover, .part:focus-visible { border-color:var(--main); }
+  .col.r .part { text-align:right; }
+  .chart svg { width:100%; height:auto; display:block; }
+  .chart svg a circle { fill:var(--main); stroke:#fff; stroke-width:2; }
+  .chart svg a:hover circle { fill:#000; }
+  .unsure { display:block; text-align:center; margin-top:12px; color:var(--muted); font-size:.9rem; }
   .note { font-size:.82rem; color:var(--muted); text-align:center; }
   footer { text-align:center; font-size:.8rem; color:var(--muted); margin-top:24px; }
 </style>
@@ -71,6 +81,47 @@
     <span class="txt"><span class="zh">WhatsApp 查詢：價錢及服務</span><span class="en">WhatsApp us: prices &amp; questions</span></span>
   </a>
 
+  <div class="card" id="body">
+    <h2>邊個位置唔舒服？ <span class="en">Where does it bother you?</span></h2>
+    <p class="note" style="text-align:left;margin:0 0 12px">撳位置，了解常見問題，做 2 分鐘簡單自我檢查。<br>Tap an area to learn about common problems and try a 2-minute self-check.</p>
+    <div class="chart">
+      <div class="col">
+        <a class="part" href="area.html?part=shoulder">肩膊<span class="en">Shoulder</span></a>
+        <a class="part" href="area.html?part=elbow">手肘<span class="en">Elbow</span></a>
+        <a class="part" href="area.html?part=wrist">手腕及手<span class="en">Wrist &amp; hand</span></a>
+        <a class="part" href="area.html?part=hip">臀部及髖<span class="en">Hip</span></a>
+      </div>
+      <svg viewBox="0 0 100 240" aria-hidden="true">
+        <g fill="#e4e6e5">
+          <circle cx="50" cy="20" r="13"/>
+          <rect x="45" y="31" width="10" height="9" rx="3"/>
+          <path d="M30 42 Q50 36 70 42 L68 112 Q50 118 32 112 Z"/>
+          <path d="M30 43 Q22 45 21 58 L16 120 Q15 128 20 128 Q24 128 24 121 L30 62 Z"/>
+          <path d="M70 43 Q78 45 79 58 L84 120 Q85 128 80 128 Q76 128 76 121 L70 62 Z"/>
+          <path d="M33 110 L49 112 L47 225 Q46 232 40 232 Q34 232 35 225 Z"/>
+          <path d="M67 110 L51 112 L53 225 Q54 232 60 232 Q66 232 65 225 Z"/>
+        </g>
+        <a href="area.html?part=neck"><circle cx="50" cy="36" r="4.5"/></a>
+        <a href="area.html?part=shoulder"><circle cx="31" cy="47" r="4.5"/></a>
+        <a href="area.html?part=upperback"><circle cx="58" cy="60" r="4.5"/></a>
+        <a href="area.html?part=lowback"><circle cx="50" cy="96" r="4.5"/></a>
+        <a href="area.html?part=elbow"><circle cx="24" cy="86" r="4.5"/></a>
+        <a href="area.html?part=wrist"><circle cx="18" cy="120" r="4.5"/></a>
+        <a href="area.html?part=hip"><circle cx="40" cy="117" r="4.5"/></a>
+        <a href="area.html?part=knee"><circle cx="58" cy="170" r="4.5"/></a>
+        <a href="area.html?part=foot"><circle cx="41" cy="224" r="4.5"/></a>
+      </svg>
+      <div class="col r">
+        <a class="part" href="area.html?part=neck">頸部<span class="en">Neck</span></a>
+        <a class="part" href="area.html?part=upperback">上背<span class="en">Upper back</span></a>
+        <a class="part" href="area.html?part=lowback">腰背<span class="en">Lower back</span></a>
+        <a class="part" href="area.html?part=knee">膝頭<span class="en">Knee</span></a>
+        <a class="part" href="area.html?part=foot">腳踝及腳<span class="en">Ankle &amp; foot</span></a>
+      </div>
+    </div>
+    <a class="unsure" id="unsureLink" target="_blank" rel="noopener">唔肯定？WhatsApp 問我們 › <span class="en" style="display:inline">Not sure? Ask us on WhatsApp</span></a>
+  </div>
+
   <div class="card" id="embedCard">
     <h2>可預約時段 <span class="en">Available time slots</span></h2>
     <iframe id="bookingFrame" title="Appointment booking calendar" loading="lazy"></iframe>
@@ -108,6 +159,7 @@
   $("bookBtn").href = CONFIG.bookingUrl;
   $("waBtn").href = "https://wa.me/" + CONFIG.whatsapp.replace(/\D/g, "") +
                     "?text=" + encodeURIComponent(CONFIG.whatsappMsg);
+  $("unsureLink").href = $("waBtn").href;
   if (CONFIG.embedUrl) $("bookingFrame").src = CONFIG.embedUrl;
   else $("embedCard").style.display = "none";
   document.title = "預約 Book an Appointment – " + CONFIG.clinicName;
