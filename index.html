@@ -32,7 +32,9 @@
   .btn svg { width:22px; height:22px; fill:currentColor; }
   .card { background:var(--card); border-radius:14px; box-shadow:0 2px 12px rgba(0,0,0,.06); padding:18px; margin:18px 0; }
   .card h2 { margin:0 0 10px; font-size:1.05rem; }
-  iframe { width:100%; height:640px; border:0; border-radius:10px; display:block; }
+  iframe { width:100%; height:760px; border:0; border-radius:10px; display:block; }
+  @media (max-width:639px) { iframe { height:1180px; } }
+  .embedclip { overflow:hidden; border-radius:10px; }
   ul.steps { margin:0; padding-left:20px; color:var(--muted); }
   .info p { margin:4px 0; color:var(--muted); }
   .info b { color:var(--text); }
@@ -86,7 +88,7 @@
     // Booking page link from Google Calendar > Appointment schedule > Share
     bookingUrl: "https://calendar.app.google/AQJXTtNo9CHQLCtP7",
     // Optional "Website embed" link (ends in ?gv=true). Leave "" to hide the embedded calendar.
-    embedUrl:   "",
+    embedUrl:   "https://calendar.google.com/calendar/appointments/schedules/AcZssZ2QVjO6buZ873f5zN22fI1besfZ1alGSIwlsnRQ6ni1644FzQdxgv5osdBpxIPKs4ucOwWEyVAF?gv=true",
     // WhatsApp number: country code + number, digits only (e.g. 85291234567)
     whatsapp:   "85295204094",
     whatsappMsg:"你好，我想查詢服務、價錢及預約。\nHi, I'd like to ask about your services, prices and booking.",
@@ -152,6 +154,12 @@
     </a>
   </div>
 
+  <div class="card" id="embedCard">
+    <h2>可預約時段 <span class="en" style="display:inline">Available time slots</span></h2>
+    <p class="note" style="text-align:left;margin:0 0 10px">揀日子同時間，填寫資料即完成預約。<br>Pick a date and time, then fill in your details to book.</p>
+    <div class="embedclip"><iframe id="bookingFrame" title="Appointment booking calendar" loading="lazy"></iframe></div>
+  </div>
+
   <div class="card" id="physio">
     <h2>認識你的物理治療師 <span class="en" style="display:inline">Meet your physio</span></h2>
     <div class="physio">
@@ -213,11 +221,6 @@
     <a class="unsure" id="unsureLink" target="_blank" rel="noopener">唔肯定？WhatsApp 問我們 › <span class="en" style="display:inline">Not sure? Ask us on WhatsApp</span></a>
   </div>
 
-  <div class="card" id="embedCard">
-    <h2>可預約時段 <span class="en">Available time slots</span></h2>
-    <iframe id="bookingFrame" title="Appointment booking calendar" loading="lazy"></iframe>
-  </div>
-
   <div class="card">
     <h2>預約流程 <span class="en">How booking works</span></h2>
     <ul class="steps">
@@ -267,7 +270,18 @@
                     "?text=" + encodeURIComponent(CONFIG.whatsappMsg);
   $("unsureLink").href = $("waBtn").href;
   if (CONFIG.embedUrl) $("bookingFrame").src = CONFIG.embedUrl;
-  else $("embedCard").style.display = "none";
+  // Hide Google's own header (logo, name, address) — it repeats the top of this page.
+  // Header height depends on the box width (measured Dec 2026). Re-measure if the
+  // schedule's title, location or description in Google Calendar changes.
+  function trimGoogleHeader() {
+    const f = $("bookingFrame"), w = f.parentElement.clientWidth;
+    const cut = w < 322 ? 322 : w < 380 ? 302 : w < 510 ? 282 : w < 600 ? 262 : 252;
+    f.style.marginTop = -cut + "px";
+    f.style.height = ((w < 640 ? 1180 : 760) + cut) + "px";
+  }
+  trimGoogleHeader();
+  addEventListener("resize", trimGoogleHeader);
+  if (!CONFIG.embedUrl) $("embedCard").style.display = "none";
   document.title = "預約 Book an Appointment – " + CONFIG.clinicName;
 </script>
 </body>
