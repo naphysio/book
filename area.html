@@ -45,7 +45,7 @@
 <script src="areas.js"></script>
 <script>
   // Same as on the booking page
-  const BOOKING_URL = "https://calendar.app.google/AQJXTtNo9CHQLCtP7";
+  const BOOKING_URL = "./#embedCard";   // the booking calendar on the main page
   const WHATSAPP    = "85295204094";
 </script>
 
@@ -114,7 +114,7 @@ if (!A) {
     document.getElementById("result").innerHTML = `<div class="card result" style="--c:${lvl.c}">
       <h2>${esc(lvl.t[0])} <span class="en">${esc(lvl.t[1])}</span></h2>
       <p style="margin:0">${bi(lvl.m)}</p>
-      <a class="btn btn-main" href="${BOOKING_URL}" target="_blank" rel="noopener">預約<span class="en">Book an appointment</span></a>
+      <a class="btn btn-main" href="${BOOKING_URL}">預約<span class="en">Book an appointment</span></a>
       <a class="btn btn-wa" href="${wa(msg)}" target="_blank" rel="noopener">WhatsApp 傳送結果及查詢<span class="en">Send my result on WhatsApp</span></a>
     </div>`;
     document.getElementById("result").scrollIntoView({ behavior: "smooth", block: "start" });

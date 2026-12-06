@@ -8,19 +8,19 @@
   :root { --bg:#f6f8f7; --card:#fff; --main:#444444; --wa:#25d366; --text:#1f2a28; --muted:#5d6b68; }
   * { box-sizing:border-box; }
   body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
-  .wrap { max-width:720px; margin:0 auto; padding:28px 16px 40px; }
-  .profile { text-align:center; margin-bottom:22px; }
-  .divider { border:0; border-top:1px solid #dcdfde; margin:14px auto 16px; max-width:640px; }
-  .services { font-weight:700; color:var(--main); font-size:1.08rem; letter-spacing:.06em; margin:0 0 12px; }
+  .wrap { max-width:960px; margin:0 auto; padding:28px 16px 40px; }
+  .profile { text-align:center; margin:0 0 18px; background:var(--card); border-radius:22px; box-shadow:0 2px 14px rgba(0,0,0,.06); padding:26px 20px 24px; }
+  .divider { border:0; border-top:1px solid #e3e5e4; margin:16px auto 18px; max-width:760px; }
+  .services { font-weight:700; color:var(--main); font-size:1.2rem; letter-spacing:.06em; margin:0 0 12px; }
   .services span + span::before { content:"｜"; color:#b5b9b8; font-weight:400; margin:0 6px; }
-  .slogan { font-size:1.35rem; font-style:italic; font-weight:600; margin:0 0 14px; color:var(--text); }
+  .slogan { font-size:1.15rem; font-style:italic; font-weight:600; margin:0 0 16px; color:var(--text); }
   .addr { color:var(--muted); margin:0 0 10px; }
   .addr a { color:inherit; text-decoration:none; }
   .addr a:hover { text-decoration:underline; }
   .hrs { font-weight:600; color:var(--muted); margin:0; }
-  .btnrow { display:grid; grid-template-columns:1fr; gap:12px; margin-bottom:12px; }
+  .btnrow { display:grid; grid-template-columns:1fr; gap:12px; margin:22px 0 0; }
   .btnrow .btn { margin:0; }
-  @media (min-width:640px) { .btnrow { grid-template-columns:1fr 1.25fr 1fr; } .btnrow .btn { padding:14px 10px; font-size:.98rem; } }
+  @media (min-width:640px) { .btnrow { display:flex; justify-content:center; flex-wrap:wrap; gap:16px; } .btnrow .btn { width:auto; padding:12px 24px; font-size:1rem; } }
   .btn-ig { background:#fdf0f6; color:#b4245c; border:2px solid #f0b4cd; }
   .btn-out { background:#fff; color:var(--main); border:2px solid var(--main); }
   .logo { width:220px; max-width:70%; height:auto; display:block; margin:0 auto 6px; mix-blend-mode:multiply; }
@@ -35,6 +35,10 @@
   iframe { width:100%; height:760px; border:0; border-radius:10px; display:block; }
   @media (max-width:639px) { iframe { height:1180px; } }
   .embedclip { overflow:hidden; border-radius:10px; }
+  #embedCard { border-radius:22px; padding:22px; }
+  #embedCard h2 { font-size:1.3rem; }
+  .card:not(#embedCard) { max-width:720px; margin-left:auto; margin-right:auto; }
+  .wrap > .note, .wrap > footer { max-width:720px; margin-left:auto; margin-right:auto; }
   ul.steps { margin:0; padding-left:20px; color:var(--muted); }
   .info p { margin:4px 0; color:var(--muted); }
   .info b { color:var(--text); }
@@ -42,8 +46,8 @@
   .zh { display:block; }
   .en { display:block; font-size:.85em; font-weight:400; opacity:.85; }
   .btn .txt { text-align:left; line-height:1.3; }
-  #bookBtn, .btnrow .btn { justify-content:flex-start; gap:14px; padding-left:22px; padding-right:16px; }
-  #bookBtn svg, .btnrow .btn svg { flex:none; width:24px; height:24px; }
+  @media (max-width:639px) { .btnrow .btn { justify-content:flex-start; gap:14px; padding-left:22px; padding-right:16px; } }
+  .btnrow .btn svg { flex:none; width:24px; height:24px; }
   .btn-ig { background:#efe7d8; color:#5b4a36; border:1px solid #e0d4bf; }
   .btn-out { background:#fff; color:var(--main); border:1px solid #cfd3d2; }
   .steps li { margin-bottom:6px; }
@@ -120,26 +124,22 @@
     <p class="open" id="openNow" hidden></p>
     <p class="hrs"><span class="zh" id="hoursZh"></span><span class="en" id="hours"></span></p>
     <p class="mtr"><svg viewBox="0 0 24 24"><path d="M12 2C8 2 4 2.5 4 6v9.5A3.5 3.5 0 0 0 7.5 19L6 20.5v.5h2.2l2-2h3.6l2 2H18v-.5L16.5 19a3.5 3.5 0 0 0 3.5-3.5V6c0-3.5-4-4-8-4zM7.5 17a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3.5-7H6V6h5zm2 0V6h5v4zm3.5 7a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg><span id="mtrZh"></span><span class="en" id="mtr"></span></p>
+    <div class="btnrow">
+      <a id="igBtn" class="btn btn-ig" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM16.5 2h-9A5.5 5.5 0 0 0 2 7.5v9A5.5 5.5 0 0 0 7.5 22h9a5.5 5.5 0 0 0 5.5-5.5v-9A5.5 5.5 0 0 0 16.5 2zm3.7 14.5a3.7 3.7 0 0 1-3.7 3.7h-9a3.7 3.7 0 0 1-3.7-3.7v-9a3.7 3.7 0 0 1 3.7-3.7h9a3.7 3.7 0 0 1 3.7 3.7z"/></svg>
+        <span class="txt"><span class="zh">睇我哋 IG</span><span class="en" id="igName"></span></span>
+      </a>
+      <a id="waBtn" class="btn btn-wa" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+        <span class="txt"><span class="zh">有問題想問？WhatsApp 我哋</span><span class="en">Questions? WhatsApp us</span></span>
+      </a>
+      <a id="changeBtn" class="btn btn-out" href="#change">
+        <svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V9h14v11zm-9.6-2.3-3-3 1.4-1.4 1.6 1.6 4.6-4.6 1.4 1.4z"/></svg>
+        <span class="txt"><span class="zh">更改 / 取消預約</span><span class="en">Change / cancel booking</span></span>
+      </a>
+    </div>
   </div>
 
-  <a id="bookBtn" class="btn btn-book" target="_blank" rel="noopener">
-    <svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V9h14v11zM7 11h5v5H7z"/></svg>
-    <span class="txt"><span class="zh">預約</span><span class="en">Book an appointment</span></span>
-  </a>
-  <div class="btnrow">
-    <a id="igBtn" class="btn btn-ig" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM16.5 2h-9A5.5 5.5 0 0 0 2 7.5v9A5.5 5.5 0 0 0 7.5 22h9a5.5 5.5 0 0 0 5.5-5.5v-9A5.5 5.5 0 0 0 16.5 2zm3.7 14.5a3.7 3.7 0 0 1-3.7 3.7h-9a3.7 3.7 0 0 1-3.7-3.7v-9a3.7 3.7 0 0 1 3.7-3.7h9a3.7 3.7 0 0 1 3.7 3.7z"/></svg>
-      <span class="txt"><span class="zh">睇我哋 IG</span><span class="en" id="igName"></span></span>
-    </a>
-    <a id="waBtn" class="btn btn-wa" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
-      <span class="txt"><span class="zh">有問題想問？WhatsApp 我哋</span><span class="en">Questions? WhatsApp us</span></span>
-    </a>
-    <a id="changeBtn" class="btn btn-out" href="#change">
-      <svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V9h14v11zm-9.6-2.3-3-3 1.4-1.4 1.6 1.6 4.6-4.6 1.4 1.4z"/></svg>
-      <span class="txt"><span class="zh">更改 / 取消預約</span><span class="en">Change / cancel booking</span></span>
-    </a>
-  </div>
 
   <div class="card" id="change" hidden>
     <h2>更改或取消預約 <span class="en" style="display:inline">Change or cancel a booking</span></h2>
@@ -155,8 +155,8 @@
   </div>
 
   <div class="card" id="embedCard">
-    <h2>可預約時段 <span class="en" style="display:inline">Available time slots</span></h2>
-    <p class="note" style="text-align:left;margin:0 0 10px">揀日子同時間，填寫資料即完成預約。<br>Pick a date and time, then fill in your details to book.</p>
+    <h2>網上預約 <span class="en" style="display:inline">Book online</span></h2>
+    <p class="note" style="text-align:left;margin:0 0 12px">揀日子同時間，填寫資料即完成預約。<br>Pick a date and time, then fill in your details to book.</p>
     <div class="embedclip"><iframe id="bookingFrame" title="Appointment booking calendar" loading="lazy"></iframe></div>
   </div>
 
@@ -265,7 +265,6 @@
   $("cardClose").addEventListener("click", () => $("cardBox").close());
   $("cardBox").addEventListener("click", e => { if (e.target === $("cardBox")) $("cardBox").close(); });
   $("year").textContent = new Date().getFullYear();
-  $("bookBtn").href = CONFIG.bookingUrl;
   $("waBtn").href = "https://wa.me/" + CONFIG.whatsapp.replace(/\D/g, "") +
                     "?text=" + encodeURIComponent(CONFIG.whatsappMsg);
   $("unsureLink").href = $("waBtn").href;
@@ -277,7 +276,7 @@
     const f = $("bookingFrame"), w = f.parentElement.clientWidth;
     const cut = w < 322 ? 322 : w < 380 ? 302 : w < 510 ? 282 : w < 600 ? 262 : 252;
     f.style.marginTop = -cut + "px";
-    f.style.height = ((w < 640 ? 1180 : 760) + cut) + "px";
+    f.style.height = ((w < 640 ? 1180 : 640) + cut) + "px";
   }
   trimGoogleHeader();
   addEventListener("resize", trimGoogleHeader);
